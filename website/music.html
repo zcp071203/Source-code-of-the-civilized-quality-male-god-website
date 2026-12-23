@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffbf35">
+<title>Music · Juicy — 文明素质男神之家</title>
+<link rel="stylesheet" href="js/music-nav.css">
+<link rel="stylesheet" href="js/music-wheel.css">
+<link rel="stylesheet" href="js/music.css">
+<link rel="stylesheet" href="js/transition.css">
+<script src="js/transition.js?v=radio8877"></script>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hc-tab.svg?v=2">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand-logo" href="index.html">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="bl-full">文明素质男神之家</span>
+      <span class="bl-short">男神之家</span>
+    </a>
+    <span class="hours">9:00–23:00 在线</span>
+    <nav class="links" id="navMenu" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="campus.html">服务中心</a>
+      <a href="game.html">游戏之家</a>
+      <a href="music.html" lang="en" aria-current="page" class="cur">Music</a>
+      <a href="feedback.html">客户反馈</a>
+      <span class="friend">
+        <button class="fr-t" type="button">友情链接</button>
+        <span class="fr-pop">
+          <a href="https://edsdes.github.io/" target="_blank" rel="noreferrer noopener">无敌马b<i>个人博客</i></a>
+        </span>
+      </span>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false"
+      aria-controls="navMenu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="nav-cta" href="join.html">联系我吧</a>
+  </div>
+</header>
+<main id="pl">
+ <audio id="plA" src="audio/juicy.mp3" preload="auto"></audio>
+ <section class="track">
+  <h1 lang="en">Radio<br><i>Juicy</i></h1>
+  <p class="credit">The Notorious B.I.G. <span>2005 Remaster</span></p>
+  <div class="seek">
+   <canvas id="wave" aria-hidden="true"></canvas>
+   <input id="plBar" type="range" aria-label="播放进度" min="0" max="303" step="0.1" value="0">
+   <div class="times"><span id="plNow">0:00</span><span id="resumeHint" hidden>点击播放键继续听</span><span id="plDur">5:02</span></div>
+  </div>
+ </section>
+ <div class="deck">
+  <div class="record" aria-hidden="true">
+   <div class="label"><b>Juicy</b><span>SIDE A</span><span>33 ⅓</span><strong>THE NOTORIOUS B.I.G.</strong></div>
+  </div>
+  <div class="magnet"><button id="plBtn" aria-label="播放" type="button">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 3L37 20 10 37Z"/><path d="M8 4H17V36H8ZM23 4H32V36H23Z"/></svg>
+  </button></div>
+ </div>
+ <section class="lyrics">
+  <div id="plLyr"><p id="plCn">一首 BIG 的歌送给你，不管你喜不喜欢 OVO</p><p id="plEn" lang="en">Juicy · Ready to Die</p></div>
+  <div class="tools">
+   <button id="genres" type="button" aria-haspopup="dialog">曲风 <b>↗</b></button>
+   <span id="plSyncVal"></span>
+   <button id="plSyncE" aria-label="字幕提前0.1秒">−</button><button id="plSyncL" aria-label="字幕延后0.1秒">+</button>
+  </div>
+ </section>
+</main>
+<dialog id="styles"><form method="dialog"><b>音乐种类</b><button aria-label="关闭">×</button></form><div id="gwBody"></div><p id="genreInfo"></p></dialog>
+<script src="js/option-wheel.js"></script>
+<script src="js/music-lyrics.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+html:is(.veil-in,.veil-out,.veil-hold)::after{
+ content:"";position:fixed;inset:0;z-index:2147483647;cursor:progress;pointer-events:auto;
+ background:url("transition-mark.svg") center/64px 64px no-repeat,
+ radial-gradient(ellipse at 50% 52%,#164047 0,transparent 65%),
+ linear-gradient(120deg,#0b101b,#10212b 56%,#0b101b);
+ will-change:transform;
+}
+html.veil-in::after{animation:cover-page .38s cubic-bezier(.65,0,.25,1) both}
+html.veil-out::after{animation:uncover-page .46s cubic-bezier(.65,0,.22,1) both;pointer-events:none}
+@keyframes cover-page{
+ from{transform:translateY(101%);border-radius:14vw 14vw 0 0}
+ to{transform:translateY(0);border-radius:0}
+}
+@keyframes uncover-page{
+ from{transform:translateY(0);border-radius:0}
+ to{transform:translateY(-101%);border-radius:0 0 14vw 14vw}
+}
+@media(prefers-reduced-motion:reduce){html:is(.veil-in,.veil-out,.veil-hold)::after{display:none}}
+
+.page::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  bottom:0; left:50%; width:100vw; transform:translateX(-50%);
+  height:clamp(94px,15vh,192px);
+  background:linear-gradient(transparent,#0b0e19);
+}
+#gameHub {box-shadow:none;background:#0b0e19}
+#gameHub::after {display:none}
+#gameHub .gh-frame {background:transparent;transform:none;transition:opacity .4s ease}
+html.embed .pw-bg {
+  mask-image:linear-gradient(transparent,#000 clamp(92px,16vh,190px));
+}
+@media(prefers-reduced-motion:reduce){#gameHub .gh-frame{transition:none}}
+html.embed .top {background:linear-gradient(#0b0e19,transparent)}
+
+html.sequence .page :is(.entry,.tags,.foot) { animation-name:none }
+html.sequence .sec.reveal:not(.in),html.sequence .rv:not(.in) {opacity:1;transform:none}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bili-modal.open, #navMenu.open, dialog[open],
+  .item.open .opop, .wrap > :is(#contact,#cooperate):not([hidden]) {
+    animation: site-enter 235ms cubic-bezier(.22,.72,.18,1);
+  }
+  @keyframes site-enter {
+    from { opacity: 0; translate: 0 7px; }
+    to { opacity: 1; }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "scripts": {
+    "build": "esbuild sling=main.tsx contact=contact.tsx --jsx=automatic --bundle --minify --format=iife --outdir=../js && esbuild badge.js --loader:.jpg=dataurl --bundle --minify --outfile=../js/badge.bundle.js && esbuild ../js/pw-boot.js --bundle --minify --outfile=../js/waves.bundle.js"
+  }
+}

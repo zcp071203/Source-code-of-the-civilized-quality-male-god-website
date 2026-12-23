@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="fonts/studio-cn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/studio.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>文明素质男神之家 · 全国高校 远程协助</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0a0910;--panel:#141220;--panel2:#191627;
+    --line:rgba(255,255,255,.08);--line-hi:rgba(129,140,248,.4);
+    --txt:#e9e9f4;--dim:#8f8fa8;
+    --ind:#818cf8;--vio:#c084fc;--lime:#a3e635;--amber:#fbbf24;--red:#f87171;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden;padding-bottom:88px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(620px 420px at 88% -6%,rgba(129,140,248,.18),transparent 70%),
+    radial-gradient(520px 400px at 0% 22%,rgba(192,132,252,.1),transparent 70%),
+    radial-gradient(700px 500px at 50% 112%,rgba(129,140,248,.08),transparent 70%)}
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 18px}
+
+  .hero{padding:62px 0 28px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.04em;color:var(--ind);border:1px solid var(--line-hi);background:rgba(129,140,248,.08);padding:5px 11px;border-radius:100px;margin-bottom:20px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:30px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+  h1 .hl{background:linear-gradient(100deg,var(--ind),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:14.5px;color:var(--dim);line-height:1.75;margin-bottom:22px}
+  .sub b{color:var(--txt);font-weight:600}
+
+  .cta-row{display:flex;gap:10px}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:13px;font-size:15px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:transform .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-main{background:linear-gradient(100deg,var(--ind),var(--vio));color:#0d0620;box-shadow:0 8px 26px rgba(129,140,248,.3)}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line);flex:0 0 118px}
+
+  @media (max-width:380px){
+    .cta-row .btn-main{font-size:13.5px}
+  }
+  @media (max-width:340px){
+    .cta-row{flex-direction:column}
+    .cta-row .btn{flex:0 0 auto;width:100%;height:46px}
+    .cta-row .btn-main{font-size:14.5px}
+  }
+
+  .trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+  .trust i{color:var(--lime);font-style:normal;margin-right:4px}
+
+  .sec{padding:32px 0 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  h2 span{color:var(--ind);font-size:12px;font-weight:600;margin-left:8px;letter-spacing:.06em}
+  .sec-note{font-size:11.5px;color:var(--dim)}
+
+  .modes{display:grid;gap:11px}
+  .mode{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}
+  .mode-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+  .mode-top .ic{flex:0 0 40px;height:40px;border-radius:11px;background:rgba(129,140,248,.12);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .mode-top .mt{font-size:15.5px;font-weight:800}
+  .mode-top .ms{font-size:11.5px;color:var(--dim)}
+  .mode .tag{display:inline-block;font-size:10.5px;color:var(--ind);border:1px solid var(--line-hi);background:rgba(129,140,248,.07);padding:2px 8px;border-radius:6px;margin:0 5px 5px 0}
+  .mode .hint{font-size:11.5px;color:var(--dim);line-height:1.55;margin-top:8px;padding-top:9px;border-top:1px dashed var(--line)}
+
+  .cards{display:grid;gap:11px}
+  .card{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:17px 16px;display:flex;align-items:center;gap:14px}
+  .card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--ind),transparent)}
+  .card .ic{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(129,140,248,.12);border:1px solid var(--line-hi);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .card .info{flex:1;min-width:0}
+  .card .t{font-size:15px;font-weight:700;margin-bottom:3px}
+  .card .d{font-size:12px;color:var(--dim);line-height:1.5}
+  .price{text-align:right;flex:0 0 auto}
+  .price .n{font-size:20px;font-weight:800;color:var(--amber);letter-spacing:-.02em}
+  .price .n small{font-size:12px;font-weight:600;margin-right:1px}
+  .price .u{font-size:10.5px;color:var(--dim);display:block;margin-top:-2px}
+
+  .steps{display:grid;gap:9px}
+
+  .mini-t:not(:first-child){margin-top:18px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+  .step .num{flex:0 0 24px;height:24px;border-radius:8px;background:rgba(129,140,248,.14);border:1px solid var(--line-hi);color:var(--ind);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step .st{font-size:13.5px;font-weight:700;margin-bottom:2px}
+  .step .sd{font-size:11.5px;color:var(--dim);line-height:1.5}
+  .split{display:flex;gap:8px;margin-bottom:12px}
+  .split div{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:9px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+  .split div.on{color:var(--ind);border-color:var(--line-hi);background:rgba(129,140,248,.1)}
+
+  .menu{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .grp{padding:15px 16px 6px;border-bottom:1px solid var(--line)}
+  .grp:last-child{border-bottom:none}
+  .grp-t{font-size:12px;font-weight:700;color:var(--ind);letter-spacing:.08em;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+  .grp-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-hi),transparent)}
+  .item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:8px 0}
+  .item .l{font-size:13.5px;line-height:1.45}
+  .item .l em{display:block;font-size:11px;color:var(--dim);font-style:normal;margin-top:1px}
+  .item .r{flex:0 0 auto;font-size:14px;font-weight:700;color:var(--txt);padding-top:1px}
+
+  .item .r small{font-size:10.5px;color:var(--dim);font-weight:500}
+
+  .promise{margin-top:14px;background:linear-gradient(150deg,rgba(129,140,248,.1),rgba(192,132,252,.05));border:1px solid var(--line-hi);border-radius:16px;padding:16px}
+  .promise .pt{font-size:13px;font-weight:800;margin-bottom:10px}
+  .promise ul{list-style:none;display:grid;gap:7px}
+  .promise li{font-size:12.5px;color:var(--dim);display:flex;gap:8px;align-items:flex-start}
+  .promise li b{color:var(--txt);font-weight:600}
+  .promise li .ck{color:var(--lime);flex:0 0 auto;font-weight:800}
+  .promise.no{background:linear-gradient(150deg,rgba(248,113,113,.07),rgba(17,22,30,0))}
+  .promise.no li .ck{color:var(--red)}
+
+  .order{margin-top:32px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;position:relative;overflow:hidden}
+  .order::before{content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:220px;height:120px;background:radial-gradient(closest-side,rgba(129,140,248,.28),transparent)}
+  .order h3{font-size:16.5px;font-weight:800;margin-bottom:6px;position:relative}
+  .order p{font-size:12.5px;color:var(--dim);margin-bottom:16px;position:relative}
+  .qr{width:150px;height:150px;margin:0 auto 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--dim);line-height:1.4}
+  .qr .ph{font-size:24px;opacity:.35}
+  .qr-img{display:block;width:172px;height:172px;margin:0 auto 12px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+
+  .alt{margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);
+    font-size:11.5px;color:var(--dim2);line-height:1.9}
+  .alt b{color:var(--ind);font-weight:700;letter-spacing:.02em}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0a0910;will-change:transform;transform:translateZ(0);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+  .bar-in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar-txt{flex:1;font-size:12px;color:var(--dim);line-height:1.4}
+  .bar-txt b{display:block;color:var(--txt);font-size:13px;font-weight:700}
+  .bar .btn{flex:0 0 152px;height:46px;font-size:14.5px}
+
+  .foot{text-align:center;font-size:10.5px;color:#4b4b63;padding:24px 0 10px;line-height:1.8}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .back{position:fixed;top:12px;left:12px;z-index:40;display:inline-flex;align-items:center;gap:5px;
+    padding:7px 13px 7px 11px;border-radius:20px;background:#12162a;
+    border:1px solid rgba(255,255,255,.18);
+    color:#e9e7e0;font-size:12px;line-height:1;text-decoration:none;
+    box-shadow:0 2px 10px rgba(0,0,0,.4);transition:border-color .2s,color .2s}
+  .back span{font-family:StudioMono,StudioCN,monospace;font-size:13px;opacity:.7}
+  .back:active{transform:translateY(1px)}
+  .back:hover{color:#fff;border-color:rgba(78,225,193,.6)}
+
+  @media (hover:hover) and (pointer:fine){
+    .mode,.card,.step,.promise,.order,.item{position:relative;z-index:1}
+    .mode,.card,.step,.promise,.order{transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
+    .mode:hover,.card:hover,.step:hover{transform:translateY(-3px) scale(1.02);z-index:2;
+      border-color:rgba(129,140,248,.55);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+    .promise:hover,.order:hover{transform:scale(1.01)}
+    .item{transition:transform .16s cubic-bezier(.22,1,.36,1)}
+    .item .l{transition:color .16s}
+    .item:hover{transform:scale(1.014)}
+    .item:hover .l{color:var(--txt)}
+    .btn:hover{transform:scale(1.035)}
+    .back:hover{transform:scale(1.06)}
+  }
+
+  .pw-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.pw-bg{opacity:.85}}
+  img.qr-img[src*="wechat.png"]{object-fit:cover;object-position:50% 61%}
+</style>
+<style>
+.pw-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
+.pw-bg canvas{display:block;width:100% !important;height:100% !important}
+
+</style>
+<link rel="preload" href="js/transition-mark.svg" as="image">
+<link rel="stylesheet" href="js/transition.css"><script src="js/transition.js?v=radio8877"></script>
+<script defer src="js/lenis-1.3.32/lenis.min.js"></script>
+<script defer src="js/scroll-damping.js"></script>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hc-tab.svg?v=2">
+</head>
+<body>
+<div class="pw-bg" aria-hidden="true" data-pw="silk" data-color="#818CF8" data-opacity="0.35"></div>
+
+<div class="wrap">
+  
+  <a class="back" href="index.html?back=1"><span>←</span>返回上一页</a>
+
+
+  <header class="hero">
+    <div class="badge"><span class="dot"></span>全国高校 · 远程协助</div>
+    <h1>电脑出问题？<br>先发张<span class="hl">截图</span></h1>
+    <p class="sub">蓝屏、卡顿，或者软件一直装不上？<br>把报错发给我，我先看看<b>能不能远程解决</b>，再告诉你多少钱。</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#order">加微信发截图 →</a>
+      <a class="btn btn-ghost" href="#menu">看价目</a>
+    </div>
+    <div class="trust">
+      <span><i>✓</i>先报价后动手</span>
+      <span><i>✓</i>修不好不收钱</span>
+      <span><i>✓</i>屏幕全程可见</span>
+      <span><i>✓</i>数据不拷不留</span>
+    </div>
+  </header>
+
+  <section class="sec reveal">
+    <div class="sec-head"><h2>远程能做什么<span>REMOTE</span></h2><span class="sec-note">支持 ToDesk / 向日葵</span></div>
+    <div class="modes">
+      <div class="mode">
+        <div class="mode-top">
+          <div class="ic">🖥️</div>
+          <div><div class="mt">远程协助</div><div class="ms">你在自己电脑前就行</div></div>
+        </div>
+        <div>
+          <span class="tag">装系统</span><span class="tag">优化提速</span><span class="tag">蓝屏排查</span><span class="tag">驱动故障</span><span class="tag">AI 部署</span><span class="tag">软件教学</span>
+        </div>
+        <div class="hint">装好其中一个就行。你同意连接后，我才能操作。你可以在屏幕上看着，有问题随时问。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="sec-head"><h2>大家常问的三项<span>HOT</span></h2><span class="sec-note">当天可安排</span></div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">💽</div>
+        <div class="info"><div class="t">远程装系统 + 提速</div><div class="d">原版镜像 + 驱动 + 常用软件 + 开机优化</div></div>
+        <div class="price"><div class="n"><small>¥</small>39</div><span class="u">远程 · 1 小时</span></div>
+      </div>
+      <div class="card">
+        <div class="ic">🤖</div>
+        <div class="info"><div class="t">AI 本地部署</div><div class="d">Ollama / ComfyUI 装好能用，含基础工作流</div></div>
+        <div class="price"><div class="n"><small>¥</small>199</div><span class="u">起 · 远程</span></div>
+      </div>
+      <div class="card">
+        <div class="ic">♻️</div>
+        <div class="info"><div class="t">远程数据恢复</div><div class="d">误删文件、格式化、找不到分区，都可以先问</div></div>
+        <div class="price"><div class="n"><small>¥</small>79</div><span class="u">起 · 远程</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="sec-head"><h2>远程协助<span>三步</span></h2><span class="sec-note">先确认问题，再约时间</span></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><div class="st">发我电脑型号和报错</div><div class="sd">说说出问题前你在做什么。截不了图，用手机拍也行。</div></div></div>
+      <div class="step"><div class="num">2</div><div><div class="st">约好时间，确认连接</div><div class="sd">打开 ToDesk 或向日葵，确认是我发来的连接请求再接受。</div></div></div>
+      <div class="step"><div class="num">3</div><div><div class="st">你试过了再付款</div><div class="sd">我先跑一遍测试，你再试试刚才出问题的操作。不满意不收钱。</div></div></div>
+    </div>
+
+  </section>
+
+  <section class="sec reveal" id="menu">
+    <div class="sec-head"><h2>完整价目<span>PRICE</span></h2><span class="sec-note">确认报价后不加价</span></div>
+
+    <div class="menu">
+      <div class="grp">
+        <div class="grp-t">远程 · 软件类</div>
+        <div class="item"><div class="l">系统重装<em>原版 Win10 / Win11 + 驱动 + 常用软件</em></div><div class="r">¥39</div></div>
+        <div class="item"><div class="l">重装 + 深度优化<em>精简启动项、清广告弹窗、开机提速</em></div><div class="r">¥59</div></div>
+        <div class="item"><div class="l">蓝屏 / 死机 / 卡顿排查<em>查得出原因才收钱</em></div><div class="r">¥39<small>起</small></div></div>
+        <div class="item"><div class="l">驱动 / 分区 / 双系统<em>含硬盘分区调整、扩容合并</em></div><div class="r">¥39</div></div>
+        <div class="item"><div class="l">误删 / 格式化数据恢复<em>用软件尝试恢复，没找回文件不收费</em></div><div class="r">¥79<small>起</small></div></div>
+        <div class="item"><div class="l">电脑提速<em>检查配置，整理启动项、后台程序、桌面和浏览器</em></div><div class="r">¥39</div></div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-t">技能 / 教学（教你自己做）</div>
+        <div class="item"><div class="l">PS / PR 一对一教学<em>我先演示，你跟着练</em></div><div class="r">¥99<small>/时</small></div></div>
+        <div class="item"><div class="l">社团海报 / 活动视觉<em>单张设计，含 2 次修改</em></div><div class="r">¥49.99<small>起</small></div></div>
+        <div class="item"><div class="l">PPT 美化 / 排版<em>按页计费，20 页起</em></div><div class="r">¥5<small>/页起</small></div></div>
+        <div class="item"><div class="l">论文格式排版<em>把论文和学校模板一起发来，我来调页边距、目录和页码</em></div><div class="r">¥30<small>起</small></div></div>
+        <div class="item"><div class="l">简历排版 / 美化<em>实习、校招投递用，一页版式</em></div><div class="r">¥19.99<small>起</small></div></div>
+        <div class="item"><div class="l">Lightroom 调色 / 精修<em>磨皮、去杂物、胶片感调色，传片给我就行</em></div><div class="r">¥2<small>/张</small></div></div>
+        <div class="item"><div class="l">整套片统一调色<em>活动、毕业照、旅拍一批调完，色调统一</em></div><div class="r">¥49.99<small>/组起</small></div></div>
+        <div class="item"><div class="l">作业 / 竞赛技术辅导<em>只教方法、陪你做完，不代做</em></div><div class="r">¥80<small>/次</small></div></div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-t">AI 玩法</div>
+        <div class="item"><div class="l">本地大模型部署<em>安装 Ollama 和聊天界面，按电脑配置选模型</em></div><div class="r">¥199<small>起</small></div></div>
+        <div class="item"><div class="l">ComfyUI 出图环境<em>装好能用，含基础工作流</em></div><div class="r">¥199<small>起</small></div></div>
+        <div class="item"><div class="l">AI 工具上手私教<em>按小时，教到能自己用</em></div><div class="r">¥99<small>/时</small></div></div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-t">学生正版福利</div>
+        <div class="item"><div class="l">学生版软件申请指导<em>JetBrains / Adobe / Office / GitHub / Figma 教育认证，带你一步步申请</em></div><div class="r">¥19</div></div>
+        <div class="item"><div class="l">免费影视 / 游戏渠道整理<em>整理公共版权片库、Epic 周免和开源游戏的领取入口</em></div><div class="r">¥9</div></div>
+        <div class="item"><div class="l">网盘文件搬家 / 去重 / 归类<em>只处理你自己账号里的文件</em></div><div class="r">¥29<small>起</small></div></div>
+        <div class="item"><div class="l">26T 网盘空间代存<em>线上传文件，不接影视资源</em></div><div class="r">¥4<small>/100G·年</small></div></div>
+      </div>
+    </div>
+
+    <div class="promise">
+      <div class="pt">远程操作时，我会怎么做</div>
+      <ul>
+        <li><span class="ck">✓</span><span><b>先确认费用</b>，你同意了我再操作</span></li>
+        <li><span class="ck">✓</span><span><b>弄不好不收钱</b>，查不出原因直接说</span></li>
+        <li><span class="ck">✓</span><span><b>操作全程可见</b>，想暂停随时跟我说</span></li>
+        <li><span class="ck">✓</span><span><b>不碰隐私文件</b>，微信、相册、文档不乱翻</span></li>
+        <li><span class="ck">✓</span><span><b>结束后断开连接</b>，退出远程软件</span></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="order" id="order">
+    <h3>加微信时，顺便告诉我</h3>
+    <p>电脑型号、遇到的问题，还有你方便的时间</p>
+    <img class="qr-img" src="images/contact/wechat.png?v=5a2a26e6" alt="微信二维码">
+    
+    <div class="alt">邮箱　<b>x119035231s@gmail.com</b></div>
+  </section>
+
+  <div class="foot">
+    不在上海也可以约远程<br>
+    具体费用看检测结果，开始前跟你确认
+  </div>
+
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-txt"><b>电脑有问题？</b>发张图，我帮你看看</div>
+    <a class="btn btn-main" href="#order">加微信咨询</a>
+  </div>
+</div>
+
+<script>
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script src="js/contact-dock.js?v=20261206c"></script>
+<script src="bgm.js?v=radio8877"></script>
+<script defer src="js/waves.bundle.js"></script>
+<script src="js/glow-cursor.js" defer></script>
+</body>
+</html>

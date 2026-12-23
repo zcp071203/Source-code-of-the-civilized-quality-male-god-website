@@ -1,0 +1,7 @@
+@font-face{font-family:StudioLatin;src:url(studio-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:StudioCN;src:url(studio-cn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:StudioMono;src:url(studio-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:StudioMark;src:url(studio-mark.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--sans:StudioLatin,StudioCN,sans-serif;--mono:StudioMono,StudioCN,monospace;font-family:var(--sans)}
+:where(button,input,textarea,select,option){font-family:inherit}
+:where(pre,code,kbd,samp){font-family:var(--mono)}

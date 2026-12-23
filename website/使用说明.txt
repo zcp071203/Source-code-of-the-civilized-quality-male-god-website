@@ -1,0 +1,7 @@
+Windows：先完整解压 ZIP，再双击「双击启动网站.cmd」。需要 Python 3。浏览器会自动打开本地预览。保留启动窗口即可继续使用，关闭窗口会停止服务。
+
+﻿文明素质男神之家 · 完整源码
+解压全部文件，在解压目录打开终端，运行 python serve.py（需要 Python 3），浏览器会自动打开首页。若端口已被占用，可运行 python serve.py 8901 换端口。关闭服务请按 Ctrl+C。
+请通过本地服务预览，以便游戏内页与首页联动。
+已附带编译后的脚本。只看网站无需安装 Node.js。如需重新构建交互组件，在 sling-src 文件夹内运行 npm ci，然后运行 npm run build。
+完整包含客户反馈截图和个人联系方式，公开发布前请检查隐私。客户反馈页使用 CircularCarousel，修改 gallery-src 内的源码后，在该目录运行 npm ci 和 npm run build。

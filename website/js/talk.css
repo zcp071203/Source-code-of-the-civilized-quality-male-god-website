@@ -1,0 +1,52 @@
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2);font-display:swap}
+@font-face{font-family:Space;src:url(../fonts/spacegrotesk.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Noto;src:url(../fonts/notosanssc.woff2);font-weight:100 900;font-display:swap}
+:root{--bg:#14090d;--red:#ff354c;--txt:#fff0e4;--line:#74313b;--panel:#201012;--line-soft:#39181d;--mint:#ff6170;--sans:Space,Noto,StudioCN,sans-serif;--mono:var(--sans)}
+body{padding:0;min-height:100svh}
+body::before,[hidden]{display:none!important}
+button,a{color:inherit;cursor:pointer;font:inherit;background:none;border:none;text-decoration:none}
+button:hover,a:hover{color:var(--red)}
+.exit{position:fixed;z-index:10;right:2vw;top:2vw;background:#14090dde;color:var(--txt)}
+.outline{border:1px solid currentColor;font:700 clamp(13px,1vw,22px) var(--sans);letter-spacing:.06em;padding:.7em 1.2em}
+.outline:hover{background:var(--red);color:var(--bg);border-color:var(--red)}
+.talk{position:relative;min-height:100svh;padding:6svh 52% 5svh 4vw}
+.saber{position:absolute;inset:0 0 0 49%;background:url(../images/contact/saber.png) 36% 12%/cover;mask-image:linear-gradient(90deg,transparent,#000 17%);cursor:crosshair}
+.saber canvas{display:block;width:100%;height:100%;opacity:0}
+.kicker{display:flex;align-items:center;gap:1em;font:700 clamp(16px,1.25vw,34px)/1.5 var(--sans);letter-spacing:.08em}
+.kicker i{width:2.6em;height:2px;background:var(--red)}
+.talk h1{font:400 min(15.6vw,23svh)/1.06 Anton;letter-spacing:.035em;color:var(--red);margin:3svh 0 4svh}
+.talk h1 span{display:flex;align-items:center}
+.spark{width:.46em;margin-left:.1em;animation:twirl 14s linear infinite}
+@keyframes twirl{to{transform:rotate(360deg)}}
+.talk-line{display:flex;align-items:center;justify-content:space-between;gap:.5em;border-top:1px solid var(--line);font:600 clamp(15px,1.24vw,32px)/1.4 var(--sans);padding:.9em 0}
+.talk-line>span{font-size:.73em;color:#dcaaa8;letter-spacing:.07em;white-space:nowrap}
+.email{display:grid;grid-template-columns:1fr auto;gap:.3em}
+.email span{grid-column:1/-1}
+.email a{font-size:3vw;letter-spacing:-.05em}
+.email button,.status button{color:var(--red)}
+#platforms{display:flex;gap:1.1vw;flex-wrap:wrap}
+.status{border-bottom:1px solid var(--line)}
+.status div:before{content:'';display:inline-block;width:.45em;aspect-ratio:1;margin:0 .6em .12em 0;background:var(--red);border-radius:50%}
+.status button:hover{text-decoration:underline}
+.wrap{width:100%;padding-top:80px}
+.channels{background:#1e1011;border-color:var(--line)}
+.partnership{margin:0}
+.join-card{background:#291417;border-color:#702533}
+@media(max-width:1100px){
+ .talk-line:not(.email){flex-wrap:wrap}
+ .talk-line>span{width:100%}
+ #platforms{width:100%;justify-content:space-between;gap:.4em}
+}
+@media(max-width:800px){
+ .talk{padding:0 5vw 5vw;display:flex;flex-direction:column}
+ .kicker{height:72px;font-size:14px;gap:.6em}
+ .exit{top:16px;right:5vw}
+ .outline{font-size:12px;padding:.65em .85em}
+ .saber{position:relative;inset:auto;order:1;height:min(78vw,52svh);margin:0 -5vw;mask-image:linear-gradient(0deg,transparent,#000 18%)}
+ .talk h1{order:2;position:relative;margin:-.49em 0 .22em;display:flex;gap:.21em;font-size:17vw;text-shadow:0 2px 18px #14090d}
+ .talk-line{order:3;font-size:clamp(14px,3.9vw,21px)}
+ .email a{font-size:6.1vw}
+ .spark{width:.36em}
+}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+

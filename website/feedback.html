@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="fonts/studio-cn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/studio.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101322">
+<title>客户反馈 · 文明素质男神之家</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#101322;--panel:#151829;--line:#2f3548;--line-soft:#242a3a;
+    --txt:#f2f0e8;--dim:#9aa1b1;--dim2:#626a7e;
+    --mint:#4EE1C1;--lime:#A3E635;--gold:#FFC93C;--sky:#5AC8FA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scrollbar-gutter:stable}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 88% -8%,rgba(90,200,250,.13),transparent 68%),
+      radial-gradient(520px 400px at -6% 32%,rgba(78,225,193,.09),transparent 70%),
+      radial-gradient(600px 500px at 60% 104%,rgba(192,140,255,.06),transparent 70%)}
+  .grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(78,225,193,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(78,225,193,.06) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(circle at 50% 14%,#000 0%,transparent 66%);
+    mask-image:radial-gradient(circle at 50% 14%,#000 0%,transparent 66%)}
+  [hidden]{display:none !important}
+
+  .topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;
+    height:56px;padding:0 14px;background:rgba(16,19,34,.82);
+    -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+    border-bottom:1px solid var(--line-soft)}
+  .topnav-in{max-width:1360px;margin:0 auto;width:100%;display:flex;align-items:center;gap:6px}
+  .topnav .nlogo{display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;
+    font-weight:800;font-size:14px;color:var(--txt);letter-spacing:.02em;white-space:nowrap}
+  .topnav .nlogo .bars{display:flex;gap:2.5px;align-items:flex-end;height:13px}
+  .topnav .nlogo .bars i{width:2.5px;background:var(--mint);border-radius:1px;animation:eq 1.4s ease-in-out infinite}
+  .topnav .nlogo .bars i:nth-child(1){height:6px}
+  .topnav .nlogo .bars i:nth-child(2){height:12px;animation-delay:.2s}
+  .topnav .nlogo .bars i:nth-child(3){height:9px;animation-delay:.4s}
+  .topnav .nlogo .bars i:nth-child(4){height:13px;animation-delay:.6s}
+  @keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+  .topnav .nlinks{display:flex;align-items:center;gap:2px}
+  .topnav .nlinks a{text-decoration:none;color:var(--dim);font-size:13px;padding:7px 12px;border-radius:8px;
+    white-space:nowrap;transition:color .2s,background .2s}
+  .topnav .nlinks a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .topnav .nlinks a.cur{color:var(--sky);font-weight:700}
+  .topnav .ncta{flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    padding:7px 16px;border-radius:100px;font-size:13px;font-weight:700;
+    background:linear-gradient(100deg,var(--mint),#2cc79e);color:#06231d;
+    box-shadow:0 4px 16px rgba(78,225,193,.28);transition:transform .18s,box-shadow .2s}
+  .topnav .ncta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(78,225,193,.4)}
+  .nlogo-short{display:none}
+  @media (max-width:760px){
+    .topnav{height:50px;padding:0 10px}
+    .topnav .nlogo{font-size:12.5px;flex:0 0 auto}
+    .nlogo-full{display:none}.nlogo-short{display:inline}
+    .topnav .nlinks{flex:1;min-width:0;overflow-x:auto;gap:1px;scrollbar-width:none}
+    .topnav .nlinks::-webkit-scrollbar{display:none}
+    .topnav .nlinks a{font-size:12px;padding:6px 9px}
+    .topnav .ncta{display:inline-flex;padding:6px 10px;font-size:12px}
+  }
+
+</style>
+<link rel="stylesheet" href="js/transition.css"><script src="js/transition.js?v=radio8877"></script>
+<link rel="stylesheet" href="js/feedback.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hc-tab.svg?v=2">
+</head><body>
+<nav class="topnav" aria-label="主导航">
+  <div class="topnav-in">
+    <a class="nlogo" href="index.html">
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <span class="nlogo-full">文明素质男神之家</span>
+      <span class="nlogo-short">男神之家</span>
+    </a>
+    <div class="nlinks">
+      <a href="index.html">首页</a>
+      <a href="campus.html">服务中心</a>
+      <a href="game.html">游戏之家</a>
+      <a href="music.html">Music</a>
+      <a class="cur" href="feedback.html">客户反馈</a>
+    </div>
+    <a class="ncta" href="join.html">联系我吧</a>
+  </div>
+</nav>
+
+<div id="gallery"></div>
+<script src="js/feedback.js"></script>
+<script src="js/talk-layer.js"></script>
+<script src="bgm.js?v=radio8877"></script>
+</body></html>

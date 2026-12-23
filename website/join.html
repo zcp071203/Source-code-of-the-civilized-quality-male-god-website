@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="fonts/studio-cn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studio-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/studio.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#150a0a">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hc-tab.svg?v=2"><title>联系我吧 · 文明素质男神之家</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#101322;--panel:#151829;--line:#2f3548;--line-soft:#242a3a;
+    --txt:#f2f0e8;--dim:#9aa1b1;--dim2:#626a7e;
+    --mint:#4EE1C1;--coral:#FF6B5E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.65;overflow-x:hidden;padding-bottom:40px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(560px 400px at 90% -6%,rgba(78,225,193,.14),transparent 68%),
+      radial-gradient(480px 380px at -8% 34%,rgba(255,107,94,.07),transparent 70%)}
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 18px}
+
+  .gain{background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:13px 15px;border-bottom:2px solid var(--line-soft);align-items:flex-start}
+  .row:last-child{border-bottom:none}
+  .row .rl{font-size:13px;color:var(--dim);line-height:1.5;text-wrap:pretty}
+  .row .rl .nw{display:inline-block}
+  .row .rl b{display:block;color:var(--txt);font-weight:700;font-size:13.5px;margin-bottom:1px}
+  .row .rr{flex:0 0 auto;align-self:flex-start;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.1em;
+    color:#2a1d05;padding:5px 11px;border-radius:100px;
+    background:linear-gradient(135deg,#FFE9A8 0%,#FFC93C 46%,#F2A11E 100%);
+    box-shadow:0 2px 0 rgba(0,0,0,.38),0 0 18px rgba(255,201,60,.26),
+               inset 0 1px 0 rgba(255,255,255,.55)}
+  .row .rr::before{content:"✦";font-size:9px;opacity:.8;margin-top:-1px}
+
+  .ct{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:14px 10px 12px;
+    width:100%;max-width:250px;margin:0 auto;
+    background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:12px;cursor:zoom-in;
+    font-family:var(--sans);color:inherit;text-align:center;
+    transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s,box-shadow .2s}
+  .ct:hover{border-color:rgba(78,225,193,.55);transform:translateY(-3px);
+    background:rgba(255,255,255,.05);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .ct:active{transform:translateY(0) scale(.99)}
+  .ct-qr{display:block;border-radius:8px;overflow:hidden;background:#fff;line-height:0}
+  .ct-qr img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+  .ct-n{display:block;margin-top:10px;font-size:13px;font-weight:800;color:var(--txt);letter-spacing:.01em}
+  .ct-n i{font-style:normal;font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.1em;
+    color:#06231d;background:var(--mint);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:1.5px}
+
+  .zoom{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+    flex-direction:column;gap:14px;padding:24px 18px;background:#090b14}
+  .zoom.open{display:flex}
+  .zoom img{display:block;width:min(84vw,400px);height:auto;border-radius:14px;background:#fff;
+    box-shadow:0 0 0 1px rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.68)}
+  .zoom .zt{font-family:var(--mono);font-size:10.5px;line-height:1.7;letter-spacing:.06em;
+    color:var(--dim);text-align:center;max-width:20em}
+  .zoom .zc{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e9e7e0;
+    font-size:15px;line-height:1;cursor:pointer}
+  .zoom .zc:hover{border-color:rgba(78,225,193,.7);color:#fff}
+
+  .join-card{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;padding:18px;margin-bottom:20px;color:#edf1fa;text-decoration:none;border:1px solid #605338;border-radius:14px;background:radial-gradient(70% 32px at bottom,#f5c75430,transparent),linear-gradient(#202328,#121825);overflow:hidden}
+  .join-card::after{content:"";position:absolute;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,transparent 15%,#eabd50,#fff2c3,#eabd50,transparent 85%)}
+  .join-card img{display:block;width:56px;height:56px;padding:9px;background:#ffcd5212;border:1px solid #645635;border-radius:12px}
+  .join-card .t{font-size:18px;font-weight:900}
+  .join-card .en{display:block;font:700 9px var(--mono);letter-spacing:1.5px;color:#9ba7ba;margin:3px 0 7px}
+  .join-card .d{font-size:14px;color:#acb8cc}
+  .join-card .go{color:#efca72}
+  .join-card:hover,.join-card:focus-visible{border-color:#efca72}
+  @media(max-width:480px){.join-card{padding:14px;gap:10px}.join-card .d{font-size:12px}}
+
+  .pw-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.pw-bg{opacity:.85}}
+  .ct-qr img[src*="wechat.png"]{object-fit:cover;object-position:50% 61%}
+
+  .wrap{max-width:960px;padding:0 28px}
+
+  h1{font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.04em}
+  h1 span,.channel-foot a{color:var(--mint)}
+
+  .wrap a{text-decoration:none}
+  .wrap a:hover{filter:brightness(1.18)}
+  .channels{border-radius:22px;padding:32px;border:1px solid #4ee1c139;scroll-margin-top:14px;
+    background:radial-gradient(ellipse 55% 75% at 50% 0,#19404780,transparent),linear-gradient(#131c2e,#0d1320)}
+  #socialTitle{container-type:inline-size;width:min(100%,548px);margin:0 auto 22px;min-height:clamp(36px,7vw,60px);
+    display:grid;align-items:center;text-align:center;font-size:clamp(16px,3vw,30px);font-weight:800;color:var(--mint)}
+  .ct-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .ct{min-width:0}
+
+  .channel-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:13px;color:#afbdd0}
+  .partnership{display:grid;grid-template-columns:2fr 3fr;gap:24px;margin-top:28px;scroll-margin-top:20px}
+  .partnership p{color:#aebcd0;font-size:14px;line-height:1.9;padding:0 8px}
+  .join-card{margin-bottom:12px}
+  .gain{border:1px solid var(--line);border-radius:15px}
+  .row{border-bottom-width:1px}
+  .zoom{z-index:9900}
+  .zoom img{max-height:76dvh;object-fit:contain;width:auto;max-width:86vw}
+
+  @media(max-width:800px){
+    .wrap{padding:0 16px}
+
+    .channels{padding:20px 14px}.ct-grid{gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ct{grid-column:span 2;padding:9px 6px}.ct:nth-child(-n+2){grid-column:span 3}
+    .partnership{grid-template-columns:1fr;gap:14px}
+    .channel-foot{justify-content:center;font-size:12px}
+
+    #socialTitle{margin-bottom:14px}
+  }
+</style>
+<link rel="stylesheet" href="js/contact.css?v=2">
+<script defer src="js/contact.js?v=portable"></script>
+<link rel="stylesheet" href="js/talk.css?v=clean">
+<link rel="preload" href="js/transition-mark.svg" as="image">
+<link rel="stylesheet" href="js/transition.css"><script src="js/transition.js?v=radio8877"></script>
+<script defer src="js/lenis-1.3.32/lenis.min.js"></script>
+<script defer src="js/scroll-damping.js"></script>
+<style>
+
+.topics{display:grid;color:var(--mint);white-space:nowrap;line-height:1.8;overflow:hidden}
+.topics>span{grid-area:1/1;visibility:hidden}
+.topics>span:last-child{visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+  .topics>span{visibility:visible;animation:topic-out .42s ease-in 2.4s forwards}
+  .topics>span:nth-child(2){animation:topic-in .54s cubic-bezier(.22,1,.36,1) 2.4s backwards,topic-out .42s ease-in 4.8s forwards}
+  .topics>span:last-child{animation:topic-in .54s cubic-bezier(.22,1,.36,1) 4.8s backwards}
+  .talk h1 b{font-weight:inherit;animation:letter-in .66s cubic-bezier(.2,.85,.25,1) calc(var(--step)*46ms) backwards}
+  #socialTitle,.join-card .tx{animation:soft-in .52s ease-out backwards}
+}
+@keyframes topic-in{from{transform:translateY(100%);opacity:0}}
+@keyframes topic-out{to{transform:translateY(-100%);opacity:0}}
+@keyframes letter-in{from{transform:translateY(.38em) rotate(5deg);opacity:0}}
+@keyframes soft-in{from{filter:blur(6px);transform:translateY(8px);opacity:0}}
+@media(max-width:380px){.kicker{font-size:12px;gap:.45em}.kicker i{width:1.7em}}
+</style>
+</head>
+<body>
+<button class="outline exit" id="exit" aria-label="关闭联系页">CLOSE ×</button>
+<main class="talk" id="talk">
+  <figure class="saber" aria-label="夕阳下的 Saber，移动或点击图片可显色"><canvas aria-hidden="true"></canvas></figure>
+  <div class="kicker"><span class="topics" aria-hidden="true"><span>电脑出问题了？</span><span>想拍组照片？</span><span>想一起做点啥？</span></span><i></i>联系我吧</div>
+  <h1 aria-label="LET’S TALK"><span aria-hidden="true">LET’S</span><span aria-hidden="true">TALK<svg class="spark" viewBox="0 0 80 80" fill="currentColor" aria-hidden="true"><path d="M40 0Q43 37 80 40Q43 43 40 80Q37 43 0 40Q37 37 40 0"/></svg></span></h1>
+  <div class="talk-line email"><span>给我写信</span><a id="mail" href="mailto:HC9156HC@foxmail.com">HC9156HC@foxmail.com</a><button class="outline" id="copy" aria-live="polite">COPY</button></div>
+  <div class="talk-line"><span>加个好友</span><div id="platforms"></div></div>
+  <div class="talk-line status"><span>平时在线</span><div>9:00 – 23:00</div><button data-panel="cooperate">聊聊合作 ↗</button></div>
+</main>
+<div class="wrap" hidden>
+    <section class="channels" id="contact" aria-label="社交账号">
+      <div id="socialTitle" role="heading" aria-level="2">你常用哪个？点开扫码就能找到我</div>
+      <div class="ct-grid">
+        <button class="ct" type="button" data-zoom="images/contact/wechat.png?v=5a2a26e6">
+          <span class="ct-qr"><img src="images/contact/wechat.png?v=5a2a26e6" alt="微信二维码" loading="lazy" decoding="async"></span>
+          <b class="ct-n">微信</b>
+        </button>
+        <button class="ct" type="button" data-zoom="images/contact/qq.png">
+          <span class="ct-qr"><img src="images/contact/qq.png" alt="QQ 二维码" loading="lazy" decoding="async"></span>
+          <b class="ct-n">QQ</b>
+        </button>
+        <button class="ct" type="button" data-zoom="images/contact/bili.png">
+          <span class="ct-qr"><img src="images/contact/bili.png" alt="B 站二维码" loading="lazy" decoding="async"></span>
+          <b class="ct-n">哔哩哔哩</b>
+        </button>
+        <button class="ct" type="button" data-zoom="images/contact/douyin.png">
+          <span class="ct-qr"><img src="images/contact/douyin.png" alt="抖音二维码" loading="lazy" decoding="async"></span>
+          <b class="ct-n">抖音</b>
+        </button>
+        <button class="ct" type="button" data-zoom="images/contact/xhs.png">
+          <span class="ct-qr"><img src="images/contact/xhs.png" alt="小红书二维码" loading="lazy" decoding="async"></span>
+          <b class="ct-n">小红书</b>
+        </button>
+      </div>
+      <div class="channel-foot">
+        <a href="mailto:HC9156HC@foxmail.com">邮箱　HC9156HC@foxmail.com</a>
+      </div>
+    </section>
+    <section class="partnership" id="cooperate">
+      <div>
+    <a class="join-card" href="#contact">
+      <span class="ic"><img src="images/handshake.png" alt=""></span>
+      <span class="tx">
+        <span class="t" role="heading" aria-level="2">聊聊合作</span>
+        <span class="en">WORK TOGETHER</span>
+        <span class="d">加我微信，聊聊你想做的事。</span>
+      </span>
+      <span class="go" aria-hidden="true">↑</span>
+    </a>
+
+        <p>你喜欢修电脑，还是拍视频、做剪辑？<br>有朋友需要帮忙，也可以介绍给我。</p>
+      </div>
+    <div class="gain">
+      <div class="row"><div class="rl"><b>项目合作</b>有合适的项目，我会联系你，一起商量分工。</div><div class="rr">直接对接</div></div>
+      <div class="row"><div class="rl"><b>实操指导</b>遇到不熟悉的操作，我可以带你做一遍。</div></div>
+      <div class="row"><div class="rl"><b>设备借用</b>可借用相机、拆机工具、工作台和能跑 AI 的电脑。</div><div class="rr">免押金</div></div>
+      <div class="row"><div class="rl"><b>技术交流</b>不接项目也没关系。碰上难排查的故障，可以一起研究。</div></div>
+    </div>
+    </section>
+
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="查看二维码大图">
+  <button class="zc" type="button" id="zoomClose" aria-label="关闭">✕</button>
+  <img id="zoomImg" alt="二维码大图">
+</div>
+
+<script src="js/saber.js"></script><script src="js/talk.js?v=clean"></script>
+<script>
+if (!document.querySelector('#talk').hidden && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  function revealTitle(){
+    let step = window === top ? 0 : 6;
+    for (const line of document.querySelectorAll('.talk h1 > span')) {
+      const word = line.firstChild;
+      word.replaceWith(...Array.from(word.data, char => {
+        const letter = document.createElement('b');
+        letter.textContent = char;
+        letter.style.setProperty('--step', step++);
+        return letter;
+      }));
+    }
+  }
+  if (window === top) revealTitle();
+  else window.addEventListener('load', revealTitle, {once:true});
+}
+</script>
+<script src="bgm.js?v=radio8877"></script>
+</body></html>

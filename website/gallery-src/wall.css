@@ -1,0 +1,57 @@
+html{scrollbar-gutter:auto}
+body{height:100dvh;display:flex;flex-direction:column;background:#0a101c}
+.topnav{flex:none}
+#gallery{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.wall-head{width:min(92%,1350px);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3vh,38px) 0;gap:14px}
+h1{font-size:clamp(25px,2.5vw,48px);line-height:1.3;letter-spacing:.04em}
+h1:before{content:'';display:inline-block;width:.21em;height:.85em;border-radius:4px;background:var(--mint);margin-right:.45em}
+#gallery button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:9px 16px;border-radius:30px;white-space:nowrap}
+.filters,.tools,.pages{display:flex;align-items:center;justify-content:center;gap:6px}
+.filters{border:1px solid #ffffff18;background:#141f30;color:#c8d3e3;padding:4px;border-radius:32px;font-size:15px}
+small{opacity:.76;font-variant-numeric:tabular-nums}
+#gallery button:hover{background:#ffffff15}
+#gallery [aria-pressed=true]{background:var(--mint);color:#062828;font-weight:700}
+.wall{position:relative;flex:1;min-height:0}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;color:white;background:#060b14f7}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog::backdrop{background:#060b14ce;backdrop-filter:blur(10px)}
+.tools,.pages{padding:10px 4vw}
+.tools strong{margin-right:auto}
+#gallery dialog button{background:#ffffff13;line-height:24px}
+.pages span{width:6em;text-align:center}
+.view{display:flex;overflow:auto;overscroll-behavior:contain}
+.view img{display:block;margin:auto;flex:none;max-width:94%;max-height:100%;cursor:zoom-in;border-radius:8px}
+.large img{max-width:none;max-height:none;min-width:135vw;cursor:zoom-out}
+@media(max-width:720px){
+ .wall-head{flex-direction:column;gap:12px}
+ .filters{font-size:13px;gap:2px}
+ #gallery .filters button{padding:8px 10px}
+}
+@media(max-height:500px){.wall-head{padding:6px 0;flex-direction:row}h1{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.view img,.sphere-root{animation:appear .32s ease-out}@keyframes appear{from{opacity:0;transform:scale(.96)}}}
+
+#gallery .filters button[aria-pressed=true]:hover{background:var(--mint)}
+@media(max-width:490px){.topnav .nlinks a.cur{display:none}.topnav .nlinks a{padding-inline:5px}}
+@media(max-width:370px){.topnav .nlinks a:nth-child(3){display:none}}
+body{background:radial-gradient(ellipse at 50% 54%,#153543,transparent 65%),#090f1b}
+.wall-head{width:min(88%,1320px);padding:clamp(12px,4vh,54px) 0 8px}
+h1:before{display:none}
+h1{font-size:clamp(32px,3.4vw,58px);letter-spacing:.02em}
+.eyebrow{color:var(--mint);font:600 12px var(--mono);letter-spacing:.24em;margin-bottom:5px}
+.eyebrow:before{content:'';display:inline-block;width:25px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+.circular-carousel__frame{background:linear-gradient(142deg,#253444,#121d2b);border:1px solid #c9eaff32}
+[data-current=true] .circular-carousel__frame{border-color:#68e7cfaa;box-shadow:0 15px 48px #0004}
+.circular-carousel__photo{object-fit:contain;padding:60px 14px 46px;background:#1e1e1e;background-clip:content-box;border-radius:27px}
+.card-label,.inspect{position:absolute;left:18px;right:18px;display:flex;align-items:center;pointer-events:none}
+.card-label{top:0;height:60px;font-weight:600;gap:9px;font-size:17px}
+.card-label b{color:var(--mint);font:700 46px var(--sans);transform:translateY(9px)}
+.card-label span{margin-left:auto;color:#a2b2c4;font:15px var(--mono)}
+.inspect{bottom:0;height:46px;justify-content:center;color:#acbdce;font-size:14px}
+[data-current=true] .inspect{color:var(--mint)}
+@media(max-width:720px){.wall-head{text-align:center;padding-top:20px}.eyebrow{font-size:10px}.eyebrow:before{display:none}.filters{margin-top:3px}}
+@media(max-height:550px){.eyebrow{display:none}.wall-head{padding:3px 0;flex-direction:row;width:96%}h1{font-size:20px}}
+.large img{min-width:min(135vw,1200px)}
+@media(max-width:720px){.large img{width:auto;min-width:135vw;max-width:600vw}}
+
+#gallery{padding-bottom:clamp(80px,15vh,180px)}
+@media(max-height:550px){#gallery{padding-bottom:38px}}
