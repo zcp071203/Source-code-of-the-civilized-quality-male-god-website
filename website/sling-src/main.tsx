@@ -4,7 +4,7 @@ import StarBorder from './StarBorder';
 import { mountPhone } from './phone';
 function toTop() {
   if (parent !== window) return parent.postMessage({type:'gh-home'}, '*');
-  const goHome = () => location.assign('index.html?back=1');
+  const goHome = () => location.assign('./?back=1');
   const turns = (window as Window & {pageTurns?: {browseHome(done:()=>void):void}}).pageTurns;
   if (turns) turns.browseHome(goHome);
   else goHome();
@@ -17,7 +17,7 @@ createRoot(document.getElementById('steamDeck')!).render(<SteamDeck/>);
 const contact = document.getElementById('gameContact');
 if (contact) {
   createRoot(contact).render(
-    <StarBorder as="a" className="profile-card__contact" href="join.html" target="_top"
+    <StarBorder as="a" className="profile-card__contact" href="join" target="_top"
       radius={99} thickness={1.6} color="#83ffe6" trailColor="#43baff"
       backgroundColor="#0a222b" textColor="#90ffe5" borderColor="#368e89"
       sparkle hover="lap" clickPulse>

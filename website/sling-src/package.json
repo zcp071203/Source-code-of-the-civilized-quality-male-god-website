@@ -9,6 +9,6 @@
   },
   "private": true,
   "scripts": {
-    "build": "esbuild sling=main.tsx contact=contact.tsx --jsx=automatic --bundle --minify --format=iife --outdir=../js && esbuild badge.js --loader:.jpg=dataurl --bundle --minify --outfile=../js/badge.bundle.js && esbuild ../js/pw-boot.js --bundle --minify --outfile=../js/waves.bundle.js"
+    "build": "esbuild sling=main.tsx contact=contact.tsx --jsx=automatic --bundle --minify --format=iife --outdir=../js && esbuild badge.js --loader:.jpg=dataurl --loader:.webp=dataurl --bundle --minify --outfile=../js/badge.bundle.js && esbuild ../js/pw-boot.js --bundle --minify --outfile=../js/waves.bundle.js"
   }
 }

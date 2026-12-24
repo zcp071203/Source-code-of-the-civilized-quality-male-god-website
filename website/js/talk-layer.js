@@ -1,6 +1,6 @@
 (() => {
   document.addEventListener('click', e => {
-    const link=e.target.closest('a[href="join.html"]');
+    const link=e.target.closest('a[href="join"],a[href="join.html"]');
     if(!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if(location.protocol==='file:') return;
     const host=window.top, doc=host.document;

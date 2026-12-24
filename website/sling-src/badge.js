@@ -1,6 +1,6 @@
 import * as mod from '../js/lanyard.js';
-import avatar from '../images/lanyard/bili-avatar.jpg';
-import qr from '../images/lanyard/bili-share.jpg';
+import avatar from '../images/lanyard/bili-avatar.aaf1aa4317.webp';
+import qr from '../images/lanyard/bili-share.01564e62e0.webp';
 (async function () {
   const host = document.getElementById('heroLanyard');
   if (!host) return;

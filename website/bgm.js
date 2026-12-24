@@ -69,7 +69,7 @@
   pill.setAttribute('role', 'region');
   pill.setAttribute('aria-label', '背景音乐');
   pill.innerHTML = '<i class="bgm-disc" aria-hidden="true"></i>' +
-    '<a class="bgm-tx" href="music.html" style="color:inherit;text-decoration:none"><b>Juicy</b><em>BGM 播放中</em></a>' +
+    '<a class="bgm-tx" href="music" style="color:inherit;text-decoration:none"><b>Juicy</b><em>BGM 播放中</em></a>' +
     '<button type="button" class="bgm-btn" aria-label="暂停背景音乐">❚❚</button>';
   const btn = pill.querySelector('.bgm-btn');
   const note = pill.querySelector('.bgm-tx em');

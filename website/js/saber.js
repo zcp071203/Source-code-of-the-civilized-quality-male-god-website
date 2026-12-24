@@ -357,7 +357,7 @@ const measureEdge = (context, image) => {
 };
 
 const HalftoneReveal = (container, {
-  src = 'images/contact/saber.png',
+  src = 'images/contact/saber.b7c7cd2b02.webp',
   fit = 'cover',
   mode = 'mono',
   shape = 'dot',
@@ -800,5 +800,5 @@ const HalftoneReveal = (container, {
       gl.deleteProgram(viewProgram);
     };
 };
-HalftoneReveal(document.querySelector('.saber'),{src:'images/contact/saber.png',mode:'duotone',paperColor:'#14090d',inkColor:'#fff1db',accentColor:'#ff2840',cellSize:innerWidth<760?3:4,contrast:1.03,brightness:.08,revealRadius:Math.min(225,innerWidth*.22)});
+HalftoneReveal(document.querySelector('.saber'),{src:'images/contact/saber.b7c7cd2b02.webp',mode:'duotone',paperColor:'#14090d',inkColor:'#fff1db',accentColor:'#ff2840',cellSize:innerWidth<760?3:4,contrast:1.03,brightness:.08,revealRadius:Math.min(225,innerWidth*.22)});
 })();

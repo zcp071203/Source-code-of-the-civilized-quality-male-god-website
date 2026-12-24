@@ -71,3 +71,13 @@ h1 i{font:italic 400 1.1em/.97 "Times New Roman",serif;letter-spacing:-.076em}
 }
 @media(prefers-reduced-motion:reduce){.record,#plBtn{transition:none}.ring{display:none}.playing .record{scale:1}}
 
+
+/* One hit target covering the full waveform, with a visible playhead. */
+.seek {--position:0%;isolation:isolate}
+#wave {pointer-events:none}
+#plBar {z-index:2;margin:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.seek::before,.seek::after {content:"";position:absolute;left:var(--position);top:50%;pointer-events:none;transform:translate(-50%,-50%);background:#9b2a12}
+.seek::before {width:2px;height:48%;top:39%;border-radius:1px}
+.seek::after {width:9px;height:9px;border-radius:50%;top:39%;box-shadow:0 0 0 2px #ffc348}
+.seek.scrubbing::after,.seek:focus-within::after {width:14px;height:14px}
+.seek.scrubbing {user-select:none;-webkit-user-select:none}

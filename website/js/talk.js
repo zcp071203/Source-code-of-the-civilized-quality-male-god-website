@@ -23,7 +23,7 @@
       viewer.close();
     }else if(panel) show('');
     else if(parent!==window) window.dispatchEvent(new Event('talk-close'));
-    else location.href='index.html?back=1';
+    else location.href='./?back=1';
   }
   exit.onclick=close;
   document.addEventListener('keydown',e=>{

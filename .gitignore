@@ -1,0 +1,15 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.wrangler/
+
+# 本地打包产物（源码仓库不需要）
+*.zip
+*.7z

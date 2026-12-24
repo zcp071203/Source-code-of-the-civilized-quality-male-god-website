@@ -1,6 +1,10 @@
 (() => {
  const $=id=>document.getElementById(id);
  const a=$('plA'),btn=$('plBtn'),bar=$('plBar'),deck=$('pl'),label=document.querySelector('.label');
+ const seek=bar.parentElement;
+ let drag=null, pending=null;
+ const duration=()=>Number.isFinite(a.duration)&&a.duration>0?a.duration:303;
+ const position=()=>drag?.time ?? pending ?? a.currentTime;
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  let offset=0,cur=-2,leaving=false,seed;
@@ -11,7 +15,7 @@
  }
  a.volume=.7;
  function captions(){
-   const time=a.currentTime-offset;
+   const time=position()-offset;
    if (cur >= -1 && (cur < 0 || time >= musicLyrics[cur][0]) &&
        (cur + 1 === musicLyrics.length || time < musicLyrics[cur + 1][0])) return;
    let lo = 0, hi = musicLyrics.length;
@@ -58,7 +62,7 @@
  function wave(){
    const w=canvas.width,h=canvas.height;
    ctx.clearRect(0,0,w,h);
-   const t=a.currentTime,progress=t/(a.duration||303);
+   const t=position(),progress=t/duration();
    const dx=w/levels.length;
    if(analyser && energy>.005)analyser.getByteFrequencyData(bins);
    for(let i=0;i<levels.length;i++){
@@ -79,8 +83,10 @@
  }).observe(canvas);
  const nowLabel = $('plNow');
  function update(){
-   bar.value=a.currentTime;
-   const stamp = fmt(a.currentTime);
+   const t=position();
+   bar.value=t;
+   seek.style.setProperty('--position', Math.min(100,100*t/duration())+'%');
+   const stamp = fmt(t);
    if (nowLabel.textContent !== stamp) nowLabel.textContent = stamp;
    if (bar.getAttribute('aria-valuetext') !== stamp) bar.setAttribute('aria-valuetext',stamp);
    captions();
@@ -126,15 +132,59 @@
  a.ontimeupdate=update;
  a.onseeked=()=>{update();save()};
  a.onerror=()=>{$('plCn').textContent='音频加载失败，请刷新后重试'};
- bar.oninput=()=>{if(a.duration){a.currentTime=+bar.value;update()}};
- bar.onkeydown=e=>{
-   if(['ArrowLeft','ArrowRight'].includes(e.key)){
-     e.preventDefault();a.currentTime=Math.min(a.duration||303,Math.max(0,a.currentTime+(e.key==='ArrowRight'?5:-5)));
+ // Preview the waveform while dragging. Seek once on release so timeupdate
+ // and slow network responses cannot drag the thumb back mid-gesture.
+ function commit(time){
+   const t=Math.max(0,Math.min(duration(),time));
+   if(a.readyState<1){
+     pending=t;
+     if(a.networkState===0)a.load();
+   } else {
+     pending=null;
+     a.currentTime=t;
+     save();
    }
+   update();
+ }
+ function preview(e){
+   if(!drag || drag.id!==e.pointerId)return;
+   const r=bar.getBoundingClientRect();
+   drag.time=duration()*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+   update();
+ }
+ function finish(e){
+   if(!drag || e.pointerId!==drag.id)return;
+   const accepted=e.type==='pointerup';
+   if(accepted)preview(e);
+   const t=drag.time;
+   drag=null;
+   seek.classList.remove('scrubbing');
+   if(bar.hasPointerCapture(e.pointerId))bar.releasePointerCapture(e.pointerId);
+   if(accepted)commit(t);else update();
+ }
+ if(window.PointerEvent && bar.setPointerCapture){
+   bar.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0||drag)return;
+     e.preventDefault();
+     bar.focus({preventScroll:true});
+     bar.setPointerCapture(e.pointerId);
+     drag={id:e.pointerId,time:position()};
+     seek.classList.add('scrubbing');
+     preview(e);
+   };
+   bar.onpointermove=preview;
+   bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=finish;
+ }
+ bar.oninput=()=>{if(!drag)commit(+bar.value)};
+ bar.onkeydown=e=>{
+   if(drag)return;
+   const keys={ArrowLeft:position()-5,ArrowRight:position()+5,Home:0,End:duration()};
+   if(Object.prototype.hasOwnProperty.call(keys,e.key)){e.preventDefault();commit(keys[e.key])}
  };
  const metadata=()=>{if(isFinite(a.duration)){bar.max=a.duration;$('plDur').textContent=fmt(a.duration)}};
- a.onloadedmetadata=metadata;metadata();
+ a.onloadedmetadata=metadata;a.ondurationchange=metadata;metadata();
  function restore(s){
+   if(pending!==null){commit(pending);return}
    if(!s||a.error)return;
    const gap=s.p?Math.min(5,Math.max(0,(Date.now()-s.at)/1000)):0;
    a.currentTime=Math.min(a.duration||303,(s.t||0)+gap);
@@ -149,7 +199,7 @@
  addEventListener('pagehide',()=>{save();leaving=true;a.pause()});
  addEventListener('pageshow',e=>{if(e.persisted){leaving=false;try{restore(JSON.parse(sessionStorage.getItem('bgm')))}catch{}}});
  try{
-   navigator.mediaSession.metadata=new MediaMetadata({title:'Juicy',artist:'The Notorious B.I.G.',album:'Ready to Die (2005 Remaster)',artwork:[{src:'images/game/juicy-cd.png'}]});
+   navigator.mediaSession.metadata=new MediaMetadata({title:'Juicy',artist:'The Notorious B.I.G.',album:'Ready to Die (2005 Remaster)',artwork:[{src:'images/game/juicy-cd.594788fc17.webp'}]});
    navigator.mediaSession.setActionHandler('play',play);
    navigator.mediaSession.setActionHandler('pause',()=>a.pause());
  }catch{}

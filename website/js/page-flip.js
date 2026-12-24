@@ -69,6 +69,7 @@
     window.dispatchEvent(new Event('sheet-settled'));
   }
   function fly(toGame, fromContact = false) {
+    if (toGame) ensure();
     if (flight) {
       if (flight.rewind) return true;
       if (flight.toGame !== toGame) {
@@ -160,6 +161,7 @@
     connect(controller) {
       turns.glide = controller.glide;
       inner = controller;
+      ready();
       document.documentElement.classList.add('rail');
       measure();
     },
@@ -178,7 +180,9 @@
   function ensure() {
     if (loaded || !frame) return;
     loaded = true;
-    frame.src = 'game.html?v=' + GH_VER;
+    sec.classList.add('loading');
+    sec.setAttribute('aria-busy', 'true');
+    frame.src = 'game?v=' + GH_VER;
   }
 
   cards.forEach(function (card) {
@@ -189,15 +193,43 @@
     });
   });
 
-  if (frame) {
-    frame.addEventListener('load', function () {
-      sec.classList.add('ready');
-    });
+  function ready() {
+    sec.classList.remove('loading');
+    sec.classList.add('ready');
+    sec.removeAttribute('aria-busy');
+  }
 
-    if (document.documentElement.classList.contains('intro-pending')) {
-      document.addEventListener('intro:done', () => setTimeout(ensure, 400), {once:true});
-      setTimeout(ensure, 2000);
-    } else ensure();
+  // No background download on an untouched homepage. Prime on intent or approach.
+  if (frame) {
+    frame.addEventListener('load', () => {
+      if (loaded && frame.contentWindow.location.href !== 'about:blank') ready();
+    });
+    const near = () => {
+      if (scrollY > 0 && start - scrollY < innerHeight * 1.6) ensure();
+    };
+    const intent = e => {
+      if (e.type === 'wheel' && (e.ctrlKey || e.deltaY <= 0)) return;
+      if (start - scrollY <= innerHeight * 1.6) ensure();
+    };
+    for (const el of [...cards, document.getElementById('scrollHint')]) {
+      if (!el) continue;
+      for (const type of ['pointerdown','focus','click'])
+        el.addEventListener(type, ensure, {once:true, passive:true});
+    }
+    const stopListening = () => {
+      if (!loaded) return;
+      removeEventListener('scroll', near);
+      removeEventListener('wheel', intent);
+      removeEventListener('touchmove', intent);
+      frame.removeEventListener('load', stopListening);
+    };
+    frame.addEventListener('load', stopListening);
+    addEventListener('scroll',near,{passive:true});
+    addEventListener('wheel',intent,{passive:true});
+    addEventListener('touchmove',intent,{passive:true});
+    addEventListener('hashchange', () => {if (location.hash === '#gameHub') ensure()});
+    if (location.hash === '#gameHub') ensure();
+    near();
   }
 
   function home() {

@@ -33,7 +33,7 @@
        (a.target && !['_top','_self'].includes(a.target)))return;
     const next=new URL(a.href,location.href);
     if(next.origin!==location.origin || next.pathname===location.pathname ||
-       !/\/(index|campus|feedback|online|game|music|join)\.html$/.test(next.pathname))return;
+       !/\/(?:(?:index|campus|feedback|online|game|music|join)(?:\.html)?)?$/.test(next.pathname))return;
     e.preventDefault();
     if(navigating)return;
     navigating=true;

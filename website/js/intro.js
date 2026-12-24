@@ -11,6 +11,7 @@
     return;
   }
 
+  document.addEventListener('intro:timeout', close, {once:true});
   var fast = html.classList.contains('intro-fast');
   var canvas = document.getElementById('introField');
   var titleEl = document.getElementById('introTitle');
@@ -95,6 +96,9 @@
     document.removeEventListener('keydown', onKeyDown);
     skipEl?.removeEventListener('click', close);
 
+    clearTimeout(window.introTimeout);
+    document.removeEventListener('intro:timeout', close);
+    if (document.activeElement === skipEl) document.querySelector('.brand-logo')?.focus({preventScroll:true});
     html.classList.add('intro-reveal');
     requestAnimationFrame(function () { html.classList.remove('intro-pending'); });
 

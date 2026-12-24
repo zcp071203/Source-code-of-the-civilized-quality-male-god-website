@@ -39,6 +39,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
 
+    def translate_path(self, path):
+        filename = super().translate_path(path)
+        if filename in {os.path.join(ROOT, slug) for slug in
+                        ("index", "campus", "online", "game", "join", "feedback", "music")}:
+            return filename + ".html"
+        return filename
+
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            # The browser cancelled a transfer on navigation or media seek.
+            self.close_connection = True
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        with open(os.path.join(ROOT, "404.html"), "rb") as page:
+            body = page.read()
+        self.send_response(404)
+        self.send_header("Content-Type","text/html; charset=utf-8")
+        self.send_header("Content-Length",str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
     def send_head(self):
         path = self.translate_path(self.path)
         if os.path.isdir(path):
@@ -105,6 +131,7 @@ class _SliceReader:
 class Server(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
     daemon_threads = True
+    request_queue_size = 128
 
 
 def port_in_use(port):
@@ -120,7 +147,7 @@ def port_in_use(port):
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    url = "http://127.0.0.1:%d/index.html" % PORT
+    url = "http://127.0.0.1:%d/" % PORT
 
     if port_in_use(PORT):
         print("Port %d busy, opening %s" % (PORT, url), flush=True)
@@ -135,7 +162,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     with httpd:
-        url = "http://127.0.0.1:%d/index.html" % httpd.server_address[1]
+        url = "http://127.0.0.1:%d/" % httpd.server_address[1]
         print("Serving %s at http://127.0.0.1:%d/" % (ROOT, PORT), flush=True)
         print("Home: %s" % url, flush=True)
         if not NO_OPEN:
