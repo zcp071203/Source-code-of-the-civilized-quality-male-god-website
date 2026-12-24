@@ -4,13 +4,13 @@
   var LINKS = {
     github: 'https://github.com/zcp071203?tab=repositories',
     bili: 'https://space.bilibili.com/519223893',
-    telegram: 'https://t.me/+O0xcKOoawmo3NDZl'
+    qq: 'https://qm.qq.com/q/h4lzyiCWv6'
   };
 
   var ITEMS = [
     { key: 'github', src: 'images/contact/soc-github.webp', label: 'GitHub' },
     { key: 'bili', src: 'images/contact/soc-bili.svg', label: '哔哩哔哩' },
-    { key: 'telegram', src: 'images/contact/soc-telegram.svg', label: 'Telegram' }
+    { key: 'qq', src: 'images/contact/soc-qq.svg', label: 'QQ' }
   ];
 
   if (document.querySelector('.soc-dock')) return;
